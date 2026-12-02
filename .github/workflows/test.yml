@@ -13,6 +13,9 @@ permissions:
 jobs:
   integration-tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        api-version: [v1, v2]
     services:
       lago:
         image: getlago/lago:latest
@@ -49,15 +52,20 @@ jobs:
             UPDATE organizations
             SET feature_flags = array_append(feature_flags, 'product_catalog')
             WHERE id = (SELECT organization_id FROM api_keys WHERE value = '123456')
-              AND NOT ('product_catalog' = ANY(feature_flags));
+              AND NOT ('product_catalog' = ANY(feature_flags))
+              AND '${{ matrix.api-version }}' = 'v2';
           SQL
       - name: Set up Ruby 4.0
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: 4.0
           bundler-cache: true
-      - name: Run tests
-        run: bundle exec rspec --tag integration
+      - name: Run v1 integration tests
+        if: matrix.api-version == 'v1'
+        run: bundle exec rspec --tag integration --exclude-pattern spec/integration/v2_spec.rb
+      - name: Run v2 integration tests
+        if: matrix.api-version == 'v2'
+        run: bundle exec rspec spec/integration/v2_spec.rb --tag integration
 
   test:
     runs-on: ubuntu-latest
