@@ -44,13 +44,19 @@ For detailed usage, refer to the [lago API reference](https://getlago.com/docs/a
 
 ### API v2 (beta)
 
-Configure the API v2 client separately from the existing API v1 client.
+Use `Lago::Api::V2::Client` for the endpoints documented in the v2 OpenAPI specification.
+`Lago::Api::Client` continues to use API v1.
 
 ```ruby
 client = Lago::Api::V2::Client.new(api_key: 'xyz')
+
+page = client.customers.get_all(limit: 20)
+customer = client.customers.get('customer-123', expands: ['taxes'])
+client.customers.patch({ name: 'Acme', description: nil }, 'customer-123')
 ```
 
-See the [API v2 guide](docs/api-v2.md) for configuration, errors, and rate limits.
+API v2 is in beta and requires a Lago instance with the product catalog enabled.
+See the [API v2 guide](docs/api-v2.md) for configuration, pagination, errors, and the supported resources.
 
 ## Development
 
