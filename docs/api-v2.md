@@ -1,7 +1,7 @@
 # API v2 (beta)
 
 The Ruby client supports all 156 operations in the [v2 OpenAPI specification at commit
-`fdb05a7`](https://github.com/getlago/lago-openapi/blob/fdb05a70dea2c243467b0dd886416d38a2159e8f/openapi-v2.yaml).
+`a63d2a8`](https://github.com/getlago/lago-openapi/blob/a63d2a81b6302d2539b64acec9dc94b1f57e1af0/openapi-v2.yaml).
 API v2 is in beta. Use a Lago instance with the product catalog enabled and an API key with the required resource permissions.
 Only operations documented in this specification are exposed.
 
