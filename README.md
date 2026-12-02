@@ -42,6 +42,16 @@ puts applied_coupons
 
 For detailed usage, refer to the [lago API reference](https://getlago.com/docs/api-reference/intro).
 
+### API v2 (beta)
+
+Configure the API v2 client separately from the existing API v1 client.
+
+```ruby
+client = Lago::Api::V2::Client.new(api_key: 'xyz')
+```
+
+See the [API v2 guide](docs/api-v2.md) for configuration, errors, and rate limits.
+
 ## Development
 
 ### Docker Compose
