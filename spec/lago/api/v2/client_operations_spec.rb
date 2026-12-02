@@ -73,6 +73,21 @@ RSpec.describe Lago::Api::V2::Client do
         end
         expect(request).to have_been_requested.once
       end
+
+      if operation.fetch('path').start_with?('/contracts/') &&
+         operation.fetch('http') != 'GET' && operation.fetch('action') != 'publish'
+        it 'accepts the existing arguments without query options' do
+          values = identifiers
+          path = operation.fetch('path').gsub(/\{([^}]+)\}/) { values.fetch(Regexp.last_match(1)) }
+          request = stub_request(operation.fetch('http').downcase.to_sym, "https://api.getlago.com/api/v2#{path}")
+            .with(query: {})
+            .to_return(status: 200, body: response_body)
+
+          resource.public_send(operation.fetch('action'), *arguments[0...-1])
+
+          expect(request).to have_been_requested.once
+        end
+      end
     end
   end
 end

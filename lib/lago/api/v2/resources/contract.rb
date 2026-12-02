@@ -23,32 +23,40 @@ module Lago
           end
 
           # PUT /contracts/{external_id}
-          def update(params, external_id)
+          def update(params, external_id, options = {})
             request(
               'PUT',
               '/contracts/{external_id}',
               params:,
               body_root: 'contract',
+              query: options,
               result_key: 'contract',
               external_id:,
             )
           end
 
           # PATCH /contracts/{external_id}
-          def patch(params, external_id)
+          def patch(params, external_id, options = {})
             request(
               'PATCH',
               '/contracts/{external_id}',
               params:,
               body_root: 'contract',
+              query: options,
               result_key: 'contract',
               external_id:,
             )
           end
 
           # DELETE /contracts/{external_id}
-          def destroy(external_id)
-            request('DELETE', '/contracts/{external_id}', result_key: 'contract', external_id:)
+          def destroy(external_id, options = {})
+            request(
+              'DELETE',
+              '/contracts/{external_id}',
+              result_key: 'contract',
+              query: options,
+              external_id:,
+            )
           end
 
           # POST /contracts/{external_id}/publish

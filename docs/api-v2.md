@@ -1,7 +1,7 @@
 # API v2 (beta)
 
 The Ruby client supports all 156 operations in the [v2 OpenAPI specification at commit
-`da58e61`](https://github.com/getlago/lago-openapi/blob/da58e617cebd16c790cca833e5cf697eaa36a08a/openapi-v2.yaml).
+`fdb05a7`](https://github.com/getlago/lago-openapi/blob/fdb05a70dea2c243467b0dd886416d38a2159e8f/openapi-v2.yaml).
 API v2 is in beta. Use a Lago instance with the product catalog enabled and an API key with the required resource permissions.
 Only operations documented in this specification are exposed.
 
@@ -143,6 +143,7 @@ Publish it when it is ready for billing.
 ```ruby
 contract = client.contracts.create(
   external_id: 'contract-123',
+  code: 'initial',
   external_customer_id: 'customer-123',
   status: 'draft',
   started_at: '2027-01-01T00:00:00Z',
@@ -151,7 +152,16 @@ contract = client.contracts.create(
 contract = client.contracts.publish('contract-123', expands: ['applied_rate_cards'])
 ```
 
-Pass `contract_code:` to `publish` when several contracts share the external ID.
+A contract code is required on creation and cannot be changed. Pass `contract_code:` in query options
+when several contracts share the external ID, including canceled and terminated contracts.
+The selector is optional when the external ID identifies a single contract. It applies to contract
+retrieval, updates, termination, publishing, current usage, and nested rate cards and phases.
+
+```ruby
+client.contracts.update({ name: 'Updated contract' }, 'contract-123', contract_code: 'initial')
+client.contract_applied_rate_cards('contract-123').get_all(contract_code: 'initial')
+```
+
 Publishing returns the contract with its resulting status. Use `get_all(status: ['draft'])` to list drafts.
 
 ## Webhook signing keys

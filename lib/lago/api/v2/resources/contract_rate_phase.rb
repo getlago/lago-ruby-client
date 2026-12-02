@@ -17,45 +17,49 @@ module Lago
           end
 
           # POST /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases
-          def create(params)
+          def create(params, options = {})
             request(
               'POST',
               '/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases',
               params:,
               body_root: 'rate_phase',
+              query: options,
               result_key: 'rate_phase',
             )
           end
 
           # PUT /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}
-          def update(params, code)
+          def update(params, code, options = {})
             request(
               'PUT',
               '/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}',
               params:,
               body_root: 'rate_phase',
+              query: options,
               result_key: 'rate_phase',
               code:,
             )
           end
 
           # PATCH /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}
-          def patch(params, code)
+          def patch(params, code, options = {})
             request(
               'PATCH',
               '/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}',
               params:,
               body_root: 'rate_phase',
+              query: options,
               result_key: 'rate_phase',
               code:,
             )
           end
 
           # DELETE /contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}
-          def destroy(code)
+          def destroy(code, options = {})
             request(
               'DELETE',
               '/contracts/{contract_external_id}/applied_rate_cards/{applied_rate_card_code}/rate_phases/{code}',
+              query: options,
               result_key: 'rate_phase',
               code:,
             )

@@ -32,7 +32,7 @@ require 'lago/api/v2/resources/webhook_endpoint'
 module Lago
   module Api
     module V2
-      OPENAPI_REVISION = 'da58e617cebd16c790cca833e5cf697eaa36a08a'
+      OPENAPI_REVISION = 'fdb05a70dea2c243467b0dd886416d38a2159e8f'
       BASE_URL = 'https://api.getlago.com/'
       API_PATH = 'api/v2/'
 

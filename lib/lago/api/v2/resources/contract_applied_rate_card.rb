@@ -13,12 +13,13 @@ module Lago
           end
 
           # POST /contracts/{contract_external_id}/applied_rate_cards
-          def create(params)
+          def create(params, options = {})
             request(
               'POST',
               '/contracts/{contract_external_id}/applied_rate_cards',
               params:,
               body_root: 'applied_rate_card',
+              query: options,
               result_key: 'applied_rate_card',
             )
           end
@@ -35,34 +36,37 @@ module Lago
           end
 
           # PUT /contracts/{contract_external_id}/applied_rate_cards/{code}
-          def update(params, code)
+          def update(params, code, options = {})
             request(
               'PUT',
               '/contracts/{contract_external_id}/applied_rate_cards/{code}',
               params:,
               body_root: 'applied_rate_card',
+              query: options,
               result_key: 'applied_rate_card',
               code:,
             )
           end
 
           # PATCH /contracts/{contract_external_id}/applied_rate_cards/{code}
-          def patch(params, code)
+          def patch(params, code, options = {})
             request(
               'PATCH',
               '/contracts/{contract_external_id}/applied_rate_cards/{code}',
               params:,
               body_root: 'applied_rate_card',
+              query: options,
               result_key: 'applied_rate_card',
               code:,
             )
           end
 
           # DELETE /contracts/{contract_external_id}/applied_rate_cards/{code}
-          def destroy(code)
+          def destroy(code, options = {})
             request(
               'DELETE',
               '/contracts/{contract_external_id}/applied_rate_cards/{code}',
+              query: options,
               result_key: 'applied_rate_card',
               code:,
             )

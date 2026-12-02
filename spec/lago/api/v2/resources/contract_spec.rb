@@ -8,6 +8,7 @@ RSpec.describe Lago::Api::V2::Resources::Contract do
   it 'sends draft attributes when creating a contract' do
     params = {
       external_id: 'contract-1',
+      code: 'initial',
       external_customer_id: 'customer-1',
       status: 'draft',
       started_at: '2027-01-01T00:00:00Z',
@@ -16,8 +17,21 @@ RSpec.describe Lago::Api::V2::Resources::Contract do
       .with(body: { contract: params }.to_json)
       .to_return(status: 200, body: { contract: params }.to_json)
 
-    expect(client.contracts.create(params).status).to eq('draft')
+    contract = client.contracts.create(params)
+
+    expect(contract.status).to eq('draft')
+    expect(contract.code).to eq('initial')
     expect(request).to have_been_requested.once
+  end
+
+  [nil, 'initial'].each do |code|
+    it "preserves the returned contract code #{code.inspect}" do
+      request = stub_request(:get, 'https://api.getlago.com/api/v2/contracts/contract-1')
+        .to_return(status: 200, body: { contract: { external_id: 'contract-1', code: } }.to_json)
+
+      expect(client.contracts.get('contract-1').to_h).to include(code:)
+      expect(request).to have_been_requested.once
+    end
   end
 
   it 'publishes a contract without a request body or query options' do
