@@ -28,11 +28,21 @@ require 'lago/api/v2/resources/activity_log'
 require 'lago/api/v2/resources/api_log'
 require 'lago/api/v2/resources/security_log'
 require 'lago/api/v2/resources/webhook_endpoint'
+require 'lago/api/v2/resources/feature'
+require 'lago/api/v2/resources/feature_privilege'
+require 'lago/api/v2/resources/plan_wallet'
+require 'lago/api/v2/resources/contract_wallet'
+require 'lago/api/v2/resources/contract_wallet_transaction'
+require 'lago/api/v2/resources/plan_wallet_alert'
+require 'lago/api/v2/resources/contract_wallet_alert'
+require 'lago/api/v2/resources/contract_alert'
+require 'lago/api/v2/resources/plan_entitlement'
+require 'lago/api/v2/resources/contract_entitlement'
 
 module Lago
   module Api
     module V2
-      OPENAPI_REVISION = 'a63d2a81b6302d2539b64acec9dc94b1f57e1af0'
+      OPENAPI_REVISION = '7991669dbcb1b97b6fa841b1e8114efe97d0a9b3'
       BASE_URL = 'https://api.getlago.com/'
       API_PATH = 'api/v2/'
 
@@ -158,6 +168,46 @@ module Lago
 
         def webhook_endpoints
           Resources::WebhookEndpoint.new(self)
+        end
+
+        def features
+          Resources::Feature.new(self)
+        end
+
+        def feature_privileges(feature_code)
+          Resources::FeaturePrivilege.new(self, feature_code:)
+        end
+
+        def plan_wallets(plan_code)
+          Resources::PlanWallet.new(self, plan_code:)
+        end
+
+        def contract_wallets(contract_external_id)
+          Resources::ContractWallet.new(self, contract_external_id:)
+        end
+
+        def contract_wallet_transactions(contract_external_id, wallet_code)
+          Resources::ContractWalletTransaction.new(self, contract_external_id:, wallet_code:)
+        end
+
+        def plan_wallet_alerts(plan_code, wallet_code)
+          Resources::PlanWalletAlert.new(self, plan_code:, wallet_code:)
+        end
+
+        def contract_wallet_alerts(contract_external_id, wallet_code)
+          Resources::ContractWalletAlert.new(self, contract_external_id:, wallet_code:)
+        end
+
+        def contract_alerts(contract_external_id)
+          Resources::ContractAlert.new(self, contract_external_id:)
+        end
+
+        def plan_entitlements(plan_code)
+          Resources::PlanEntitlement.new(self, plan_code:)
+        end
+
+        def contract_entitlements(contract_external_id)
+          Resources::ContractEntitlement.new(self, contract_external_id:)
         end
 
         alias catalog_plans plans
