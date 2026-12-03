@@ -3,6 +3,7 @@
 require 'lago/api/connection'
 require 'lago/api/v2/http_error'
 require 'lago/api/v2/rate_limit_error'
+require 'lago/api/v2/response_decode_error'
 
 module Lago
   module Api
@@ -20,6 +21,8 @@ module Lago
           return nil if response.body.nil? || response.body.strip.empty?
 
           JSON.parse(response.body)
+        rescue JSON::ParserError
+          raise ResponseDecodeError.new(response.code.to_i, response.body, uri, headers: response.to_hash)
         end
 
         def raise_error(response)

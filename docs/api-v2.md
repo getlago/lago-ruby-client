@@ -269,3 +269,9 @@ Privilege, entitlement, and wallet-alert lists return the complete collection wi
 
 Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
 Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
+
+## Response decoding errors
+
+A successful response with invalid JSON raises `Lago::Api::V2::ResponseDecodeError`.
+It retains the HTTP status, URI, response body, headers, and original parsing exception.
+The client does not retry decoding failures. Check whether a create succeeded before retrying it.
