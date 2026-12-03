@@ -1,7 +1,7 @@
 # API v2 (beta)
 
-The Ruby client supports all 156 operations in the [v2 OpenAPI specification at commit
-`a63d2a8`](https://github.com/getlago/lago-openapi/blob/a63d2a81b6302d2539b64acec9dc94b1f57e1af0/openapi-v2.yaml).
+The Ruby client supports all 210 operations in the [v2 OpenAPI specification at commit
+`7991669`](https://github.com/getlago/lago-openapi/blob/7991669dbcb1b97b6fa841b1e8114efe97d0a9b3/openapi-v2.yaml).
 API v2 is in beta. Use a Lago instance with the product catalog enabled and an API key with the required resource permissions.
 Only operations documented in this specification are exposed.
 
@@ -243,3 +243,35 @@ Other signatures are defined in the corresponding resource class under `lib/lago
 | `webhook_endpoints` | `get_all`, `create`, `get`, `update`, `patch`, `destroy` |
 
 `catalog_plans` is an alias for `plans`. `organizations.get` takes no identifier, and `organizations.update` takes only the attribute hash.
+
+## Features, entitlements, wallets, and alerts
+
+```ruby
+client.features.get('analytics', expands: ['privileges'])
+client.feature_privileges('analytics').get_all
+client.plan_entitlements('standard').replace(analytics: { seats: 10 })
+client.contract_entitlements('contract-123').update(
+  { analytics: { seats: 20 } }, contract_code: 'annual',
+)
+wallet = client.contract_wallets('contract-123').create(
+  { code: 'prepaid', currency: 'USD', applies_to: { include: [] } },
+  contract_code: 'annual',
+)
+client.contract_wallet_transactions('contract-123', 'prepaid').get_all(contract_code: 'annual')
+```
+
+Entitlement `replace` and `update` accept a map of feature codes to privilege values and return an array of entitlements.
+
+Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
+Wallet operations require catalog wallets to be enabled for the organization.
+Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
+Privilege, entitlement, and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, and contract-alert lists use cursor pagination.
+
+Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
+Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
+
+## Response decoding errors
+
+A successful response with invalid JSON raises `Lago::Api::V2::ResponseDecodeError`.
+It retains the HTTP status, URI, response body, headers, and original parsing exception.
+The client does not retry decoding failures. Check whether a create succeeded before retrying it.

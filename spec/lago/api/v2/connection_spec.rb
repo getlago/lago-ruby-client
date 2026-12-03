@@ -47,6 +47,22 @@ RSpec.describe Lago::Api::V2::Connection do
     }
   end
 
+  it 'retains HTTP context for invalid JSON on success without retrying a write' do
+    request = stub_request(:post, uri.to_s).to_return(
+      status: 200, body: 'not JSON', headers: { 'x-request-id' => 'request-1' },
+    )
+
+    expect { connection.request('POST', body: { tax: { code: 'vat' } }) }
+      .to raise_error(Lago::Api::V2::ResponseDecodeError) { |error|
+        expect(error.http_status).to eq(200)
+        expect(error.uri).to eq(uri)
+        expect(error.error_body).to eq('not JSON')
+        expect(error.headers['x-request-id']).to eq(['request-1'])
+        expect(error.cause).to be_a(JSON::ParserError)
+      }
+    expect(request).to have_been_requested.once
+  end
+
   it 'exposes rate-limit headers and the v2 error body when retries are disabled' do
     stub_request(:get, 'https://api.getlago.com/api/v2/taxes/vat').to_return(
       status: 429,
