@@ -42,7 +42,7 @@ require 'lago/api/v2/resources/contract_entitlement'
 module Lago
   module Api
     module V2
-      OPENAPI_REVISION = '7991669dbcb1b97b6fa841b1e8114efe97d0a9b3'
+      OPENAPI_REVISION = 'dbf0c07b7874fa98fd720f70ec1028acec203a76'
       BASE_URL = 'https://api.getlago.com/'
       API_PATH = 'api/v2/'
 
