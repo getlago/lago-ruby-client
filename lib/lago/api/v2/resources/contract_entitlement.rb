@@ -24,7 +24,7 @@ module Lago
               params:,
               body_root: 'entitlement',
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
             )
           end
 
@@ -34,7 +34,7 @@ module Lago
               'GET',
               '/contracts/{contract_external_id}/entitlements/{feature_code}',
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
               feature_code:,
             )
           end
@@ -45,7 +45,7 @@ module Lago
               'DELETE',
               '/contracts/{contract_external_id}/entitlements/{feature_code}',
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
               feature_code:,
             )
           end
@@ -57,7 +57,7 @@ module Lago
               '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
               params:,
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
               feature_code:,
               privilege_code:,
             )
@@ -70,7 +70,7 @@ module Lago
               '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
               params:,
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
               feature_code:,
               privilege_code:,
             )
@@ -82,7 +82,7 @@ module Lago
               'DELETE',
               '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
               query: options,
-              result_key: 'entitlement',
+              result_key: 'contract_entitlement',
               feature_code:,
               privilege_code:,
             )
