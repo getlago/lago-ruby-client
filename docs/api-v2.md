@@ -264,7 +264,7 @@ wallet = client.contract_wallets('contract-123').create(
 client.contract_wallet_transactions('contract-123', 'prepaid').get_all(contract_code: 'annual')
 ```
 
-Entitlements are managed one feature at a time. `create` grants a feature with optional privilege values, `get` and `destroy` take the feature code, and `update_value`, `patch_value` and `destroy_value` take the feature code and the privilege code. Each call returns the entitlement. On a contract, a `nil` value removes the plan value for that contract, and `destroy_value` removes the value pinned on the contract.
+Entitlements are managed one feature at a time. `create` grants a feature with optional privilege values, `get` and `destroy` take the feature code, and `update_value`, `patch_value` and `destroy_value` take the feature code and the privilege code. Each call except `get_all` returns the entitlement. On a contract, a `nil` value removes the plan value for that contract, and `destroy_value` drops the contract's own value or its removal, so the value follows the plan again.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
