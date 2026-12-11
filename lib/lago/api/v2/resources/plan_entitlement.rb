@@ -24,7 +24,7 @@ module Lago
               params:,
               body_root: 'entitlement',
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
             )
           end
 
@@ -34,7 +34,7 @@ module Lago
               'GET',
               '/plans/{plan_code}/entitlements/{feature_code}',
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
               feature_code:,
             )
           end
@@ -45,7 +45,7 @@ module Lago
               'DELETE',
               '/plans/{plan_code}/entitlements/{feature_code}',
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
               feature_code:,
             )
           end
@@ -57,7 +57,7 @@ module Lago
               '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
               params:,
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
               feature_code:,
               privilege_code:,
             )
@@ -70,7 +70,7 @@ module Lago
               '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
               params:,
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
               feature_code:,
               privilege_code:,
             )
@@ -82,7 +82,7 @@ module Lago
               'DELETE',
               '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
               query: options,
-              result_key: 'plan_entitlement',
+              result_key: 'entitlement',
               feature_code:,
               privilege_code:,
             )

@@ -9,7 +9,7 @@ RSpec.describe Lago::Api::V2::Client do
     entitlement = { feature_code: 'analytics', values: [{ privilege_code: 'sso', value: false }] }
     request = stub_request(:post, 'https://api.getlago.com/api/v2/plans/standard/entitlements')
       .with(body: { entitlement: }.to_json)
-      .to_return(status: 200, body: { plan_entitlement: { code: 'analytics' } }.to_json)
+      .to_return(status: 200, body: { entitlement: { code: 'analytics' } }.to_json)
 
     expect(client.plan_entitlements('standard').create(entitlement).code).to eq('analytics')
     expect(request).to have_been_requested.once
