@@ -16,37 +16,74 @@ module Lago
             )
           end
 
-          # PATCH /contracts/{contract_external_id}/entitlements
-          def update(params, options = {})
+          # POST /contracts/{contract_external_id}/entitlements
+          def create(params, options = {})
             request(
-              'PATCH',
+              'POST',
               '/contracts/{contract_external_id}/entitlements',
               params:,
-              body_root: 'entitlements',
+              body_root: 'entitlement',
               query: options,
-              result_key: 'entitlements',
+              result_key: 'entitlement',
             )
           end
 
-          # DELETE /contracts/{contract_external_id}/entitlements/{code}
-          def destroy(code, options = {})
+          # GET /contracts/{contract_external_id}/entitlements/{feature_code}
+          def get(feature_code, options = {})
             request(
-              'DELETE',
-              '/contracts/{contract_external_id}/entitlements/{code}',
+              'GET',
+              '/contracts/{contract_external_id}/entitlements/{feature_code}',
               query: options,
               result_key: 'entitlement',
-              code:,
+              feature_code:,
             )
           end
 
-          # DELETE /contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}
-          def destroy_privilege(code, privilege_code, options = {})
+          # DELETE /contracts/{contract_external_id}/entitlements/{feature_code}
+          def destroy(feature_code, options = {})
             request(
               'DELETE',
-              '/contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}',
+              '/contracts/{contract_external_id}/entitlements/{feature_code}',
               query: options,
               result_key: 'entitlement',
-              code:,
+              feature_code:,
+            )
+          end
+
+          # PUT /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}
+          def update_value(params, feature_code, privilege_code, options = {})
+            request(
+              'PUT',
+              '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
+              params:,
+              query: options,
+              result_key: 'entitlement',
+              feature_code:,
+              privilege_code:,
+            )
+          end
+
+          # PATCH /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}
+          def patch_value(params, feature_code, privilege_code, options = {})
+            request(
+              'PATCH',
+              '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
+              params:,
+              query: options,
+              result_key: 'entitlement',
+              feature_code:,
+              privilege_code:,
+            )
+          end
+
+          # DELETE /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}
+          def destroy_value(feature_code, privilege_code, options = {})
+            request(
+              'DELETE',
+              '/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}',
+              query: options,
+              result_key: 'entitlement',
+              feature_code:,
               privilege_code:,
             )
           end

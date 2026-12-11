@@ -17,59 +17,73 @@ module Lago
           end
 
           # POST /plans/{plan_code}/entitlements
-          def replace(params, options = {})
+          def create(params, options = {})
             request(
               'POST',
               '/plans/{plan_code}/entitlements',
               params:,
-              body_root: 'entitlements',
+              body_root: 'entitlement',
               query: options,
-              result_key: 'plan_entitlements',
+              result_key: 'plan_entitlement',
             )
           end
 
-          # PATCH /plans/{plan_code}/entitlements
-          def update(params, options = {})
-            request(
-              'PATCH',
-              '/plans/{plan_code}/entitlements',
-              params:,
-              body_root: 'entitlements',
-              query: options,
-              result_key: 'plan_entitlements',
-            )
-          end
-
-          # GET /plans/{plan_code}/entitlements/{code}
-          def get(code, options = {})
+          # GET /plans/{plan_code}/entitlements/{feature_code}
+          def get(feature_code, options = {})
             request(
               'GET',
-              '/plans/{plan_code}/entitlements/{code}',
+              '/plans/{plan_code}/entitlements/{feature_code}',
               query: options,
               result_key: 'plan_entitlement',
-              code:,
+              feature_code:,
             )
           end
 
-          # DELETE /plans/{plan_code}/entitlements/{code}
-          def destroy(code, options = {})
+          # DELETE /plans/{plan_code}/entitlements/{feature_code}
+          def destroy(feature_code, options = {})
             request(
               'DELETE',
-              '/plans/{plan_code}/entitlements/{code}',
+              '/plans/{plan_code}/entitlements/{feature_code}',
               query: options,
               result_key: 'plan_entitlement',
-              code:,
+              feature_code:,
             )
           end
 
-          # DELETE /plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}
-          def destroy_privilege(code, privilege_code, options = {})
+          # PUT /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}
+          def update_value(params, feature_code, privilege_code, options = {})
             request(
-              'DELETE',
-              '/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}',
+              'PUT',
+              '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
+              params:,
               query: options,
               result_key: 'plan_entitlement',
-              code:,
+              feature_code:,
+              privilege_code:,
+            )
+          end
+
+          # PATCH /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}
+          def patch_value(params, feature_code, privilege_code, options = {})
+            request(
+              'PATCH',
+              '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
+              params:,
+              query: options,
+              result_key: 'plan_entitlement',
+              feature_code:,
+              privilege_code:,
+            )
+          end
+
+          # DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}
+          def destroy_value(feature_code, privilege_code, options = {})
+            request(
+              'DELETE',
+              '/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}',
+              query: options,
+              result_key: 'plan_entitlement',
+              feature_code:,
               privilege_code:,
             )
           end
