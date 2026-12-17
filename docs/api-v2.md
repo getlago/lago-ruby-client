@@ -249,10 +249,9 @@ Other signatures are defined in the corresponding resource class under `lib/lago
 ```ruby
 client.features.get('analytics', expands: ['privileges'])
 client.feature_privileges('analytics').get_all
-client.plan_entitlements('standard').replace(analytics: { seats: 10 })
-client.contract_entitlements('contract-123').update(
-  { analytics: { seats: 20 } }, contract_code: 'annual',
-)
+client.plan_entitlements('standard').create(feature_code: 'analytics', values: [{ privilege_code: 'seats', value: 10 }])
+client.contract_entitlements('contract-123').update_value({ value: 20 }, 'analytics', 'seats', contract_code: 'annual')
+client.contract_entitlements('contract-123').destroy_value('analytics', 'seats', contract_code: 'annual')
 wallet = client.contract_wallets('contract-123').create(
   { code: 'prepaid', currency: 'USD', applies_to: { include: [] } },
   contract_code: 'annual',
@@ -260,7 +259,7 @@ wallet = client.contract_wallets('contract-123').create(
 client.contract_wallet_transactions('contract-123', 'prepaid').get_all(contract_code: 'annual')
 ```
 
-Entitlement `replace` and `update` accept a map of feature codes to privilege values and return an array of entitlements.
+Entitlement `create` grants one feature with its values. `update_value` (PUT), `patch_value` (PATCH) and `destroy_value` change one privilege value. On a contract, a `nil` value removes the plan value, and `destroy_value` restores it. `replace`, `update` and `destroy_privilege` are deprecated: the API no longer serves the first two, and `destroy_privilege` calls `destroy_value`.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
