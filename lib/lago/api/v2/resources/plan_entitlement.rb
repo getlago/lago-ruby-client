@@ -88,38 +88,6 @@ module Lago
               privilege_code:,
             )
           end
-
-          # @deprecated The API no longer serves this route. Use {#create} and {#update_value}.
-          def replace(params, options = {})
-            warn('[DEPRECATION] `replace` is deprecated. The API no longer serves this route.')
-            request(
-              'POST',
-              '/plans/{plan_code}/entitlements',
-              params:,
-              body_root: 'entitlements',
-              query: options,
-              result_key: 'plan_entitlements',
-            )
-          end
-
-          # @deprecated The API no longer serves this route. Use {#create} and {#update_value}.
-          def update(params, options = {})
-            warn('[DEPRECATION] `update` is deprecated. The API no longer serves this route.')
-            request(
-              'PATCH',
-              '/plans/{plan_code}/entitlements',
-              params:,
-              body_root: 'entitlements',
-              query: options,
-              result_key: 'plan_entitlements',
-            )
-          end
-
-          # @deprecated The API no longer serves this route. Use {#destroy_value}.
-          def destroy_privilege(code, privilege_code, options = {})
-            warn('[DEPRECATION] `destroy_privilege` is deprecated. Use `destroy_value` instead.')
-            destroy_value(code, privilege_code, options)
-          end
         end
       end
     end
