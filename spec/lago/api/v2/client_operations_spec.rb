@@ -10,7 +10,7 @@ RSpec.describe Lago::Api::V2::Client do
 
   it 'identifies the specification used for the operation contracts' do
     expect(Lago::Api::V2::OPENAPI_REVISION).to eq(contracts.fetch('openapi_revision'))
-    expect(contracts.fetch('operations').length).to eq(210)
+    expect(contracts.fetch('operations').length).to eq(214)
   end
 
   contracts.fetch('operations').each do |operation|

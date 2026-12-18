@@ -16,8 +16,82 @@ module Lago
             )
           end
 
-          # PATCH /contracts/{contract_external_id}/entitlements
+          # POST /contracts/{contract_external_id}/entitlements
+          def create(params, options = {})
+            request(
+              'POST',
+              '/contracts/{contract_external_id}/entitlements',
+              params:,
+              body_root: 'entitlement',
+              query: options,
+              result_key: 'contract_entitlement',
+            )
+          end
+
+          # GET /contracts/{contract_external_id}/entitlements/{code}
+          def get(code, options = {})
+            request(
+              'GET',
+              '/contracts/{contract_external_id}/entitlements/{code}',
+              query: options,
+              result_key: 'contract_entitlement',
+              code:,
+            )
+          end
+
+          # DELETE /contracts/{contract_external_id}/entitlements/{code}
+          def destroy(code, options = {})
+            request(
+              'DELETE',
+              '/contracts/{contract_external_id}/entitlements/{code}',
+              query: options,
+              result_key: 'contract_entitlement',
+              code:,
+            )
+          end
+
+          # Sets one privilege value. `params` is `{ value: ... }`.
+          # PUT /contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}
+          def update_value(params, code, privilege_code, options = {})
+            request(
+              'PUT',
+              '/contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}',
+              params:,
+              query: options,
+              result_key: 'contract_entitlement',
+              code:,
+              privilege_code:,
+            )
+          end
+
+          # PATCH /contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}
+          def patch_value(params, code, privilege_code, options = {})
+            request(
+              'PATCH',
+              '/contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}',
+              params:,
+              query: options,
+              result_key: 'contract_entitlement',
+              code:,
+              privilege_code:,
+            )
+          end
+
+          # DELETE /contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}
+          def destroy_value(code, privilege_code, options = {})
+            request(
+              'DELETE',
+              '/contracts/{contract_external_id}/entitlements/{code}/values/{privilege_code}',
+              query: options,
+              result_key: 'contract_entitlement',
+              code:,
+              privilege_code:,
+            )
+          end
+
+          # @deprecated The API no longer serves this route. Use {#create} and {#update_value}.
           def update(params, options = {})
+            warn('[DEPRECATION] `update` is deprecated. The API no longer serves this route.')
             request(
               'PATCH',
               '/contracts/{contract_external_id}/entitlements',
@@ -28,27 +102,10 @@ module Lago
             )
           end
 
-          # DELETE /contracts/{contract_external_id}/entitlements/{code}
-          def destroy(code, options = {})
-            request(
-              'DELETE',
-              '/contracts/{contract_external_id}/entitlements/{code}',
-              query: options,
-              result_key: 'entitlement',
-              code:,
-            )
-          end
-
-          # DELETE /contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}
+          # @deprecated The API no longer serves this route. Use {#destroy_value}.
           def destroy_privilege(code, privilege_code, options = {})
-            request(
-              'DELETE',
-              '/contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}',
-              query: options,
-              result_key: 'entitlement',
-              code:,
-              privilege_code:,
-            )
+            warn('[DEPRECATION] `destroy_privilege` is deprecated. Use `destroy_value` instead.')
+            destroy_value(code, privilege_code, options)
           end
         end
       end
