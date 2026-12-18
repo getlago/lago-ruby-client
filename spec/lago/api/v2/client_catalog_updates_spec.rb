@@ -100,25 +100,6 @@ RSpec.describe Lago::Api::V2::Client do
       }
   end
 
-  it 'deprecates destroy_privilege in favor of destroy_value' do
-    request = stub_request(:delete, 'https://api.getlago.com/api/v2/plans/standard/entitlements/seats/values/max')
-      .to_return(status: 200, body: { plan_entitlement: { feature_code: 'seats' } }.to_json)
-
-    expect { client.plan_entitlements('standard').destroy_privilege('seats', 'max') }
-      .to output(/`destroy_privilege` is deprecated/).to_stderr
-    expect(request).to have_been_requested.once
-  end
-
-  it 'warns that the whole-map entitlement writes are deprecated' do
-    stub_request(:post, 'https://api.getlago.com/api/v2/plans/standard/entitlements')
-      .to_return(status: 200, body: { plan_entitlements: [] }.to_json)
-    stub_request(:patch, 'https://api.getlago.com/api/v2/contracts/customer-1/entitlements')
-      .to_return(status: 200, body: { entitlements: [] }.to_json)
-
-    expect { client.plan_entitlements('standard').replace({}) }.to output(/`replace` is deprecated/).to_stderr
-    expect { client.contract_entitlements('customer-1').update({}) }.to output(/`update` is deprecated/).to_stderr
-  end
-
   it 'returns all privileges without requiring pagination metadata' do
     stub_request(:get, 'https://api.getlago.com/api/v2/features/analytics/privileges')
       .to_return(status: 200, body: { privileges: [{ code: 'seats', value_type: 'integer' }] }.to_json)

@@ -259,7 +259,7 @@ wallet = client.contract_wallets('contract-123').create(
 client.contract_wallet_transactions('contract-123', 'prepaid').get_all(contract_code: 'annual')
 ```
 
-Entitlement `create` grants one feature with its values. `update_value` (PUT), `patch_value` (PATCH) and `destroy_value` change one privilege value. On a contract, a `nil` value removes the plan value, and `destroy_value` restores it. `replace`, `update` and `destroy_privilege` are deprecated: the API no longer serves the first two, and `destroy_privilege` calls `destroy_value`.
+Entitlement `create` grants one feature with its values. `update_value` (PUT), `patch_value` (PATCH) and `destroy_value` change one privilege value. On a contract, a `nil` value removes the plan value, and `destroy_value` restores it.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
