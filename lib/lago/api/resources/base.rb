@@ -56,6 +56,13 @@ module Lago
 
         private
 
+        # Absolute request path for an endpoint that is not under `api_resource`.
+        # Built from the client's base URL so a path prefix in `api_url` (for
+        # example a reverse proxy mounted at /lago/) is kept.
+        def api_path(relative_path)
+          URI.join(client.base_api_url, relative_path).path
+        end
+
         def connection
           uri = URI.join(client.base_api_url, api_resource)
 

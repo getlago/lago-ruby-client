@@ -22,7 +22,7 @@ module Lago
         end
 
         def download(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/download"
+          path = api_path("invoices/#{invoice_id}/download")
           response = connection.post({}, path)
 
           return response unless response.is_a?(Hash)
@@ -31,21 +31,21 @@ module Lago
         end
 
         def refresh(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/refresh"
+          path = api_path("invoices/#{invoice_id}/refresh")
           response = connection.put(path, identifier: nil, body: {})
 
           JSON.parse(response.to_json, object_class: OpenStruct).invoice
         end
 
         def finalize(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/finalize"
+          path = api_path("invoices/#{invoice_id}/finalize")
           response = connection.put(path, identifier: nil, body: {})
 
           JSON.parse(response.to_json, object_class: OpenStruct).invoice
         end
 
         def void(invoice_id, params = {})
-          path = "/api/v1/invoices/#{invoice_id}/void"
+          path = api_path("invoices/#{invoice_id}/void")
           payload = whitelist_void_params(params)
           response = connection.post(payload, path)
 
@@ -53,14 +53,14 @@ module Lago
         end
 
         def lose_dispute(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/lose_dispute"
+          path = api_path("invoices/#{invoice_id}/lose_dispute")
           response = connection.post({}, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct).invoice
         end
 
         def retry_payment(invoice_id, params = {})
-          path = "/api/v1/invoices/#{invoice_id}/retry_payment"
+          path = api_path("invoices/#{invoice_id}/retry_payment")
           payment_method_params = whitelist_payment_method_params(params[:payment_method])
           payload = { payment_method: payment_method_params }.compact
 
@@ -70,21 +70,21 @@ module Lago
         end
 
         def retry(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/retry"
+          path = api_path("invoices/#{invoice_id}/retry")
           response = connection.post({}, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct).invoice
         end
 
         def payment_url(invoice_id)
-          path = "/api/v1/invoices/#{invoice_id}/payment_url"
+          path = api_path("invoices/#{invoice_id}/payment_url")
           response = connection.post({}, path)['invoice_payment_details']
 
           JSON.parse(response.to_json, object_class: OpenStruct)
         end
 
         def preview(params)
-          path = "/api/v1/invoices/preview"
+          path = api_path("invoices/preview")
           payload = params.slice(
             :customer, :plan_code, :subscription_at, :billing_time, :coupons, :subscriptions, :billing_entity_code
           )

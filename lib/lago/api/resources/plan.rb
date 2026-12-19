@@ -291,7 +291,7 @@ module Lago
         end
 
         def replace_metadata(plan_code, metadata)
-          path = "/api/v1/plans/#{plan_code}/metadata"
+          path = api_path("plans/#{plan_code}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.post(payload, path)
 
@@ -299,7 +299,7 @@ module Lago
         end
 
         def merge_metadata(plan_code, metadata)
-          path = "/api/v1/plans/#{plan_code}/metadata"
+          path = api_path("plans/#{plan_code}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.patch(path, identifier: nil, body: payload)
 
@@ -307,14 +307,14 @@ module Lago
         end
 
         def delete_all_metadata(plan_code)
-          path = "/api/v1/plans/#{plan_code}/metadata"
+          path = api_path("plans/#{plan_code}/metadata")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']
         end
 
         def delete_metadata_key(plan_code, key)
-          path = "/api/v1/plans/#{plan_code}/metadata/#{key}"
+          path = api_path("plans/#{plan_code}/metadata/#{key}")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']

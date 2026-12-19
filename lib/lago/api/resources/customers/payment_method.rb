@@ -23,7 +23,7 @@ module Lago
 
           # rubocop:disable Naming/AccessorMethodName
           def set_as_default(payment_method_id)
-            path = "/api/v1/#{api_resource}/#{payment_method_id}/set_as_default"
+            path = api_path("#{api_resource}/#{payment_method_id}/set_as_default")
             response = connection.put(path, identifier: nil, body: {})[root_name]
 
             JSON.parse(response.to_json, object_class: OpenStruct)
