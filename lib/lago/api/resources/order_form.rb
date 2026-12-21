@@ -17,7 +17,7 @@ module Lago
         end
 
         def mark_as_signed(order_form_id, params = {})
-          path = "/api/v1/order_forms/#{order_form_id}/mark_as_signed"
+          path = api_path("order_forms/#{order_form_id}/mark_as_signed")
           payload = whitelist_params(params)
           response = connection.post(payload, path)[root_name]
 
@@ -25,7 +25,7 @@ module Lago
         end
 
         def void(order_form_id)
-          path = "/api/v1/order_forms/#{order_form_id}/void"
+          path = api_path("order_forms/#{order_form_id}/void")
           response = connection.post({}, path)[root_name]
 
           JSON.parse(response.to_json, object_class: OpenStruct)

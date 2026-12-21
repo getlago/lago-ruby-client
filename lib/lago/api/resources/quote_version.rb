@@ -17,7 +17,7 @@ module Lago
         end
 
         def approve(quote_version_id, params = {})
-          path = "/api/v1/quote_versions/#{quote_version_id}/approve"
+          path = api_path("quote_versions/#{quote_version_id}/approve")
           payload = whitelist_approve_params(params)
           response = connection.post(payload, path)[root_name]
 
@@ -25,14 +25,14 @@ module Lago
         end
 
         def void(quote_version_id)
-          path = "/api/v1/quote_versions/#{quote_version_id}/void"
+          path = api_path("quote_versions/#{quote_version_id}/void")
           response = connection.post({}, path)[root_name]
 
           JSON.parse(response.to_json, object_class: OpenStruct)
         end
 
         def clone(quote_version_id)
-          path = "/api/v1/quote_versions/#{quote_version_id}/clone"
+          path = api_path("quote_versions/#{quote_version_id}/clone")
           response = connection.post({}, path)[root_name]
 
           JSON.parse(response.to_json, object_class: OpenStruct)
