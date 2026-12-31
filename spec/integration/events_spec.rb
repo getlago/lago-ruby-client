@@ -117,8 +117,8 @@ RSpec.describe 'Lago::Api::Client#events', :integration do
 
   describe '#get_all' do
     before_all_integration_tests do
-      @billable_metric_code1,  @external_subscription_id1 = setup_subscription(billable_metric_preset: [:sum_agg])
-      @billable_metric_code2,  @external_subscription_id2 = setup_subscription
+      @billable_metric_code1, @external_subscription_id1 = setup_subscription(billable_metric_preset: [:sum_agg])
+      @billable_metric_code2, @external_subscription_id2 = setup_subscription
 
       @transaction_id1 = SecureRandom.uuid
       @timestamp1 = Time.now.to_f

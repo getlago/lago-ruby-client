@@ -44,7 +44,6 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency('rubocop-performance')
   spec.add_development_dependency('rubocop-rspec')
   spec.add_development_dependency('rubocop-thread_safety')
-  spec.add_development_dependency('tsort')
   spec.add_development_dependency('webmock')
 
   # For more information and examples about making a new gem, check out our
