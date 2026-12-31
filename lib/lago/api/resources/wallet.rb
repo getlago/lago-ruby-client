@@ -24,7 +24,7 @@ module Lago
         end
 
         def replace_metadata(wallet_id, metadata)
-          path = "/api/v1/wallets/#{wallet_id}/metadata"
+          path = api_path("wallets/#{wallet_id}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.post(payload, path)
 
@@ -32,7 +32,7 @@ module Lago
         end
 
         def merge_metadata(wallet_id, metadata)
-          path = "/api/v1/wallets/#{wallet_id}/metadata"
+          path = api_path("wallets/#{wallet_id}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.patch(path, identifier: nil, body: payload)
 
@@ -40,14 +40,14 @@ module Lago
         end
 
         def delete_all_metadata(wallet_id)
-          path = "/api/v1/wallets/#{wallet_id}/metadata"
+          path = api_path("wallets/#{wallet_id}/metadata")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']
         end
 
         def delete_metadata_key(wallet_id, key)
-          path = "/api/v1/wallets/#{wallet_id}/metadata/#{key}"
+          path = api_path("wallets/#{wallet_id}/metadata/#{key}")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']

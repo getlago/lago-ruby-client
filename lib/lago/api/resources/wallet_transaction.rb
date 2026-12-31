@@ -15,28 +15,28 @@ module Lago
         end
 
         def get_all(wallet_id, options = {})
-          path = "/api/v1/wallets/#{wallet_id}/wallet_transactions"
+          path = api_path("wallets/#{wallet_id}/wallet_transactions")
           response = connection.get_all(options, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct)
         end
 
         def payment_url(wallet_transaction_id)
-          path = "/api/v1/wallet_transactions/#{wallet_transaction_id}/payment_url"
+          path = api_path("wallet_transactions/#{wallet_transaction_id}/payment_url")
           response = connection.post({}, path)['wallet_transaction_payment_details']
 
           JSON.parse(response.to_json, object_class: OpenStruct)
         end
 
         def consumptions(wallet_transaction_id, options = {})
-          path = "/api/v1/wallet_transactions/#{wallet_transaction_id}/consumptions"
+          path = api_path("wallet_transactions/#{wallet_transaction_id}/consumptions")
           response = connection.get_all(options, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct)
         end
 
         def fundings(wallet_transaction_id, options = {})
-          path = "/api/v1/wallet_transactions/#{wallet_transaction_id}/fundings"
+          path = api_path("wallet_transactions/#{wallet_transaction_id}/fundings")
           response = connection.get_all(options, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct)

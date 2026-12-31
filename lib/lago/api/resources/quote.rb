@@ -17,7 +17,7 @@ module Lago
         end
 
         def versions(quote_id, options = {})
-          path = "/api/v1/quotes/#{quote_id}/versions"
+          path = api_path("quotes/#{quote_id}/versions")
           response = connection.get_all(options, path)
 
           JSON.parse(response.to_json, object_class: OpenStruct)

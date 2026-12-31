@@ -17,7 +17,7 @@ module Lago
         end
 
         def execute(order_id, params = {})
-          path = "/api/v1/orders/#{order_id}/execute"
+          path = api_path("orders/#{order_id}/execute")
           payload = whitelist_params(params)
           response = connection.post(payload, path)[root_name]
 

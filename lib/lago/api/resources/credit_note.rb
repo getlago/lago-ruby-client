@@ -50,7 +50,7 @@ module Lago
         end
 
         def download(credit_note_id)
-          path = "/api/v1/credit_notes/#{credit_note_id}/download"
+          path = api_path("credit_notes/#{credit_note_id}/download")
           response = connection.post({}, path)
 
           return response unless response.is_a?(Hash)
@@ -59,7 +59,7 @@ module Lago
         end
 
         def void(credit_note_id)
-          path = "/api/v1/credit_notes/#{credit_note_id}/void"
+          path = api_path("credit_notes/#{credit_note_id}/void")
           response = connection.put(
             path,
             identifier: nil,
@@ -89,7 +89,7 @@ module Lago
         end
 
         def replace_metadata(credit_note_id, metadata)
-          path = "/api/v1/credit_notes/#{credit_note_id}/metadata"
+          path = api_path("credit_notes/#{credit_note_id}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.post(payload, path)
 
@@ -97,7 +97,7 @@ module Lago
         end
 
         def merge_metadata(credit_note_id, metadata)
-          path = "/api/v1/credit_notes/#{credit_note_id}/metadata"
+          path = api_path("credit_notes/#{credit_note_id}/metadata")
           payload = { metadata: whitelist_metadata(metadata) }
           response = connection.patch(path, identifier: nil, body: payload)
 
@@ -105,14 +105,14 @@ module Lago
         end
 
         def delete_all_metadata(credit_note_id)
-          path = "/api/v1/credit_notes/#{credit_note_id}/metadata"
+          path = api_path("credit_notes/#{credit_note_id}/metadata")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']
         end
 
         def delete_metadata_key(credit_note_id, key)
-          path = "/api/v1/credit_notes/#{credit_note_id}/metadata/#{key}"
+          path = api_path("credit_notes/#{credit_note_id}/metadata/#{key}")
           response = connection.destroy(path, identifier: nil)
 
           response['metadata']
