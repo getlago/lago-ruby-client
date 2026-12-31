@@ -119,4 +119,22 @@ RSpec.describe Lago::Api::V2::Client do
     expect(wallet.balance_cents).to eq(0)
     expect(request).to have_been_requested.once
   end
+
+  it 'creates a contract alert with the lifetime window' do
+    attributes = {
+      alert_type: 'usage_amount',
+      code: 'lifetime_spend',
+      scope: [],
+      window: { type: 'lifetime' },
+      thresholds: [{ code: 'warn', value: '5000000' }],
+    }
+    request = stub_request(:post, 'https://api.getlago.com/api/v2/contracts/customer-1/alerts')
+      .with(body: { alert: attributes }.to_json)
+      .to_return(status: 200, body: { alert: { code: 'lifetime_spend', window: { type: 'lifetime' } } }.to_json)
+
+    alert = client.contract_alerts('customer-1').create(attributes)
+
+    expect(alert.window.type).to eq('lifetime')
+    expect(request).to have_been_requested.once
+  end
 end

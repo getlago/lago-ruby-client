@@ -264,6 +264,20 @@ Entitlement `create` grants one feature with its values. `update_value` (PUT), `
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
 Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
+
+A contract alert measures the current billing period of each rate card by default (`contract_interval`). Set `window` to `lifetime` to measure usage since the start of the contract, without a reset at renewal. The window cannot change after creation.
+
+```ruby
+alert = client.contract_alerts('contract-123').create(
+  alert_type: 'usage_amount',
+  code: 'lifetime_spend',
+  scope: [],
+  window: { type: 'lifetime' },
+  thresholds: [{ code: 'warn', value: '5000000' }],
+)
+alert.window.type # => "lifetime"
+```
+
 Privilege and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, plan and contract entitlement, and contract-alert lists use cursor pagination: `client.plan_entitlements('standard').get_all(limit: 20, after: cursor)`.
 
 Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
