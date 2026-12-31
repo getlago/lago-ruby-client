@@ -154,6 +154,7 @@ GEM
     securerandom (0.4.1)
     shellany (0.0.1)
     thor (1.4.0)
+    tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unicode-display_width (2.6.0)
@@ -187,7 +188,8 @@ DEPENDENCIES
   rubocop-performance
   rubocop-rspec
   rubocop-thread_safety
+  tsort
   webmock
 
 BUNDLED WITH
-   2.3.26
+   4.1.4
